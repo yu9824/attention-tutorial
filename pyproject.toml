@@ -1,0 +1,28 @@
+[project]
+name = "attention-tutorial"
+version = "0.1.0"
+description = "PyTorch scratch tutorial for self-attention, cross-attention and Transformer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupytext>=1.16",
+    "jupyter",
+    "nbconvert",
+    "ruff",
+    "mypy",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# ノートブック中心のリポジトリなのでパッケージは含めない
+py-modules = []

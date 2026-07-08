@@ -1,0 +1,18 @@
+# conda + pip 派向けの環境定義（参考）。
+# conda 層では Python 本体だけを固定し、Python パッケージの依存は
+# pip 経由で pyproject.toml に委譲する
+# （= 依存の唯一の情報源は pyproject.toml。2 ファイル間のドリフトを防ぐ）。
+#
+#   conda env create -f environment.yml
+#   conda activate attention-tutorial
+#
+# GPU(CUDA)版の torch が必要な場合は、pip の "-e .[dev]" から torch を外し、
+# conda 層で pytorch を入れる方式に切り替えてください（README 参照）。
+name: attention-tutorial
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -e .[dev]
