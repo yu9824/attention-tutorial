@@ -5,6 +5,8 @@
 #     text_representation:
 #       extension: .py
 #       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.1
 #   kernelspec:
 #     display_name: fairchem312
 #     language: python
@@ -58,12 +60,18 @@ def scaled_dot_product_attention(
 # %% [markdown]
 # ## 1. 埋め込みから Q, K, V を作る
 #
-# 実際の Transformer では、入力トークンの埋め込み $X$ に**学習可能な
-# 線形変換** $W_Q, W_K, W_V$ を掛けて Q, K, V を作ります:
+# 01 では Q, K, V を最初から別々に与えましたが、実際の入力はトークンの
+# 埋め込み $X$ ただ 1 つです。そこから**学習可能な線形変換**
+# $W_Q, W_K, W_V$ を掛けて 3 つを作り分けます:
 #
 # $$
 # Q = X W_Q, \quad K = X W_K, \quad V = X W_V
 # $$
+#
+# 同じ $X$ から作るのに 3 つの射影へ分けるのは、01 で触れた
+# 「問い合わせ (Q)・照合の目印 (K)・持ち帰る中身 (V)」という異なる
+# 役割を、それぞれ独立に学習させるためです。同じ語でも「探すときの
+# 表現」と「探されるときの表現」と「中身の表現」を別々に最適化できます。
 #
 # ここが重要な分岐点です:
 #
